@@ -1,0 +1,15 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- $description := site.Params.description }}
+  {{- if .IsHome }}
+  <title>{{ site.Title }} | {{ $description }}</title>
+  {{- else }}
+  <title>{{ .Title }} | {{ site.Title }}</title>
+  {{- end }}
+  {{- with resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+  {{- end }}
+  <link rel="icon" type="image/png" href="{{ "favicon.png" | relURL }}">
+  {{- block "head" . }}{{ end }}
+</head>

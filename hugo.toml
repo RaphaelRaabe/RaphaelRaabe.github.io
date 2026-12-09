@@ -3,6 +3,7 @@ title = "Raphael Raabe"
 
 defaultContentLanguage = "de"
 defaultContentLanguageInSubdir = false
+disableDefaultLanguageRedirect = true
 
 enableRobotsTXT = true
 disableKinds = ["rss", "section", "taxonomy", "term"]
@@ -24,6 +25,7 @@ disableKinds = ["rss", "section", "taxonomy", "term"]
     locale = "de-DE"
     label = "Deutsch"
     [languages.de.params]
+      flag = "🇩🇪"
       description = "Offizielle Webseite des Künstlers Raphael Raabe."
 
   [languages.en]
@@ -31,6 +33,7 @@ disableKinds = ["rss", "section", "taxonomy", "term"]
     locale = "en-US"
     label = "English"
     [languages.en.params]
+      flag = "🇬🇧"
       description = "Official Website of Artist Raphael Raabe."
     [languages.en.permalinks.page]
       galerie = "/gallery/:slug/"

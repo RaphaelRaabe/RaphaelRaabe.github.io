@@ -1,0 +1,18 @@
+<footer class="site-footer">
+  <div class="wrapper">
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <p>
+          <small>
+            &copy; {{ now.Year }}
+            {{- with hugo.Sites.Default.GetPage "/impressum" }} - <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}">{{ .LinkTitle }}</a>{{ end }}<br>
+            Coded with &hearts; by <a href="https://github.com/piano337">@piano337</a>
+          </small>
+        </p>
+      </div>
+      <div class="footer-col footer-col-3">
+        <p>{{ site.Params.description }}</p>
+      </div>
+    </div>
+  </div>
+</footer>
