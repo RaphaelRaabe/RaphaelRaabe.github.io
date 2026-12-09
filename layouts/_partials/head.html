@@ -2,7 +2,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ partial "page-title.html" . }}</title>
   {{- partial "seo.html" . }}
-  {{- with resources.Get "css/main.css" | minify | fingerprint }}
+  {{- /* Stylesheets are bundled in this order into one minified, fingerprinted file. */}}
+  {{- $css := slice }}
+  {{- range slice "fonts" "base" "header" "pages" "home" "gallery" "footer" "motion" }}
+    {{- with resources.Get (printf "css/%s.css" .) }}{{ $css = $css | append . }}{{ end }}
+  {{- end }}
+  {{- with $css | resources.Concat "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
   {{- end }}
   <link rel="icon" type="image/png" href="{{ "favicon.png" | relURL }}">

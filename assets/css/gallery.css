@@ -1,0 +1,23 @@
+/* ---------------------------------------------------------------------------
+ * Gallery
+ * ------------------------------------------------------------------------ */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 2fr));
+  grid-gap: 10px;
+  justify-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.gallery img {
+  transition: 0.3s;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+.gallery img:hover {
+  opacity: 0.7;
+}

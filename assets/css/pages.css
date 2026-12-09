@@ -1,0 +1,50 @@
+/* ---------------------------------------------------------------------------
+ * Page content
+ * ------------------------------------------------------------------------ */
+
+.page-content {
+  padding: var(--spacing) 0;
+  flex: 1;
+}
+
+.post-header {
+  margin-bottom: var(--spacing);
+}
+
+.post-title {
+  font-size: calc(var(--font-size) * 2);
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.post-content {
+  margin-bottom: var(--spacing);
+}
+
+.post-content h2 { font-size: calc(var(--font-size) * 2); }
+.post-content h3 { font-size: calc(var(--font-size) * 1.625); }
+.post-content h4 { font-size: calc(var(--font-size) * 1.25); }
+
+@media screen and (max-width: 800px) {
+  .post-title      { font-size: calc(var(--font-size) * 2.25); }
+  .post-content h2 { font-size: calc(var(--font-size) * 1.75); }
+  .post-content h3 { font-size: calc(var(--font-size) * 1.375); }
+  .post-content h4 { font-size: calc(var(--font-size) * 1.125); }
+}
+
+/* ---------------------------------------------------------------------------
+ * 404
+ * ------------------------------------------------------------------------ */
+
+.error-404 {
+  margin: 10px auto;
+  max-width: 600px;
+  text-align: center;
+}
+
+.error-404 h1 {
+  margin: var(--spacing) 0;
+  font-size: 4em;
+  line-height: 1;
+  letter-spacing: -1px;
+}
