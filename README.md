@@ -15,9 +15,20 @@ Bilder (JPG) einfach in den passenden Ordner hochladen, z. B. über die GitHub-W
 
 Die Bilder erscheinen nach Dateinamen sortiert. Hugo erzeugt beim Build automatisch:
 
-- Vorschaubilder (WebP, 240 px und 480 px breit)
+- Vorschaubilder (WebP, 360 px und 720 px breit)
 - eine auf max. 1600 px verkleinerte Version für die Großansicht (falls das Bild größer ist)
 - die richtige Ausrichtung anhand der EXIF-Daten (z. B. bei Handyfotos)
+
+### Titelbild einer Galerie ändern
+
+Die Karten auf der Startseite zeigen je ein Titelbild. Welches, steht in der Galerie-Datei unter
+`content/galerie/` im Feld `cover` (in der `.de.md`- **und** der `.en.md`-Datei), z. B.:
+
+```yaml
+cover: eichhoernchen.jpg
+```
+
+Fehlt das Feld oder gibt es die Datei nicht, wird das erste Bild der Galerie verwendet.
 
 Nach jedem Push auf `master` baut und veröffentlicht GitHub Actions die Seite automatisch.
 
@@ -35,17 +46,17 @@ hugo build --gc    # fertige Seite nach ./public/ bauen
 
 ```
 assets/
-  css/main.css           Stylesheet
+  css/                   Stylesheets je Bereich (werden zu einer Datei gebündelt)
   images/                Profilbild
   paintings/<galerie>/   Bilder der Galerien
   vendor/photoswipe/     PhotoSwipe (Lightbox)
 content/
-  _index.{de,en}.md      Startseite
+  _index.{de,en}.md      Startseite (Text vor <!--more--> = Einleitung oben)
   galerie/*.{de,en}.md   Galerieseiten (Titel, URL, Menü, Bildordner)
   impressum.de.md        Impressum (nur Deutsch)
 i18n/                    Übersetzte Textbausteine
 layouts/                 Hugo-Templates
-static/                  Dateien, die unverändert ausgeliefert werden (CNAME, Favicon)
+static/                  Unverändert ausgelieferte Dateien (CNAME, Favicon, Schriften)
 hugo.toml                Konfiguration (Sprachen, URLs, Bildgrößen)
 ```
 
@@ -60,6 +71,7 @@ Einmalig nötig: unter *Settings → Pages → Build and deployment* als *Source
 
 - [Hugo Static Site Generator](https://gohugo.io/)
 - [PhotoSwipe](https://photoswipe.com/)
+- [Cormorant Garamond](https://github.com/CatharsisFonts/Cormorant) (SIL Open Font License)
 
 ### Benutzte Sprachen
 
