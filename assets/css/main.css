@@ -144,12 +144,6 @@ blockquote > :last-child {
   letter-spacing: -1px;
 }
 
-.site-undertitle {
-  font-size: calc(var(--font-size) * 0.9);
-  font-weight: 300;
-  letter-spacing: -1px;
-}
-
 .site-language-change {
   padding: 1px 1px 1px 1%;
   font-size: calc(var(--font-size) * 0.8);

@@ -9,8 +9,6 @@ enableRobotsTXT = true
 disableKinds = ["rss", "section", "taxonomy", "term"]
 
 [params]
-  undertitle = "Seline Bezen"
-  friendsURL = "https://selinebezen.github.io/"
   email = "raphael.ragnar.raabe@gmail.com"
   author = "Raphael Raabe"
 
