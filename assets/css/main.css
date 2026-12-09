@@ -289,6 +289,10 @@ blockquote > :last-child {
   animation: transitionIn 1.5s;
 }
 
+.home {
+  padding-top: calc(var(--spacing) / 2); /* matches the old layout, where the profile picture sat in a <p> */
+}
+
 .circularProfile {
   border: 1px solid var(--grey-light);
   border-radius: 50%;
