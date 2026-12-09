@@ -5,11 +5,10 @@
     {{- block "head" . }}{{ end }}
   </head>
   <body>
+    <a class="skip-link visually-hidden" href="#main">{{ T "skipToContent" }}</a>
     {{- partial "header.html" . }}
-    <main class="page-content" aria-label="Content">
-      <div class="wrapper">
-        {{- block "main" . }}{{ end }}
-      </div>
+    <main class="site-main" id="main">
+      {{- block "main" . }}{{ end }}
     </main>
     {{- partial "footer.html" . }}
     {{- block "scripts" . }}{{ end }}

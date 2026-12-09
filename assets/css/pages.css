@@ -1,35 +1,34 @@
-/* ---------------------------------------------------------------------------
- * Page content
- * ------------------------------------------------------------------------ */
+/*
+ * Text pages (Impressum) and the 404 page.
+ */
 
-.page-content {
-  padding: var(--spacing) 0;
-  flex: 1;
+.page-header {
+  margin-bottom: var(--space-4);
 }
 
-.post-header {
-  margin-bottom: var(--spacing);
+.page-title {
+  font-size: var(--step-4);
+  font-weight: 400;
+  margin-bottom: 0;
 }
 
-.post-title {
-  font-size: calc(var(--font-size) * 2);
-  letter-spacing: -1px;
-  line-height: 1;
+.prose h2 {
+  margin-top: var(--space-5);
+  font-size: var(--step-2);
 }
 
-.post-content {
-  margin-bottom: var(--spacing);
+.prose h3 {
+  margin-top: var(--space-4);
+  font-size: var(--step-1);
+  font-weight: 600;
 }
 
-.post-content h2 { font-size: calc(var(--font-size) * 2); }
-.post-content h3 { font-size: calc(var(--font-size) * 1.625); }
-.post-content h4 { font-size: calc(var(--font-size) * 1.25); }
+.prose h2 + h3 {
+  margin-top: var(--space-3);
+}
 
-@media screen and (max-width: 800px) {
-  .post-title      { font-size: calc(var(--font-size) * 2.25); }
-  .post-content h2 { font-size: calc(var(--font-size) * 1.75); }
-  .post-content h3 { font-size: calc(var(--font-size) * 1.375); }
-  .post-content h4 { font-size: calc(var(--font-size) * 1.125); }
+.prose > :first-child {
+  margin-top: 0;
 }
 
 /* ---------------------------------------------------------------------------
@@ -37,14 +36,22 @@
  * ------------------------------------------------------------------------ */
 
 .error-404 {
-  margin: 10px auto;
-  max-width: 600px;
   text-align: center;
+  padding-block: var(--space-5);
 }
 
 .error-404 h1 {
-  margin: var(--spacing) 0;
-  font-size: 4em;
+  font-size: clamp(5rem, 3rem + 10vw, 9rem);
+  font-weight: 300;
   line-height: 1;
-  letter-spacing: -1px;
+  margin-bottom: var(--space-4);
+}
+
+.error-404 p {
+  color: var(--muted);
+}
+
+.error-404 strong {
+  color: var(--text);
+  font-weight: 500;
 }

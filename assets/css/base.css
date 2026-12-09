@@ -1,107 +1,225 @@
 /*
- * Raphael Raabe – site styles
+ * Raphael Raabe – base styles
  *
- * Plain CSS port of the customised Jekyll "minima" theme (dark variant).
- * Breakpoints: palm <= 600px, laptop <= 800px.
+ * Design tokens, reset, typography and layout containers.
+ * Minimal, monochrome, dark: the paintings provide the colour.
  */
 
 :root {
-  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
-    sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-  --font-family-serif: "Times New Roman", Times, serif;
-  --font-size: 16px;
-  --font-weight: 400;
-  --line-height: 1.5;
+  color-scheme: dark;
 
-  --spacing: 30px;
-  --content-width: 800px;
+  /* Colours */
+  --bg: #0f0f0f;
+  --surface: #181818;
+  --text: #ecebe8;
+  --muted: #9d9c98;
+  --line: rgb(255 255 255 / 0.1);
+  --line-strong: rgb(255 255 255 / 0.35);
 
-  --text-color: #ffffff;
-  --background-color: #131313;
-  --brand-color: #ffffff;
-  --grey: #cccccc;
-  --grey-light: #ffffff;
-  --grey-dark: #8c8c8c;
-  --quote-background: #2b2b2b;
+  /* Typography */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-serif: "Cormorant Garamond", Garamond, "Times New Roman", Times, serif;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.3rem;
+  --step-2: clamp(1.6rem, 1.35rem + 1vw, 2.1rem);
+  --step-3: clamp(2rem, 1.6rem + 1.8vw, 2.9rem);
+  --step-4: clamp(2.6rem, 1.9rem + 3.2vw, 4.4rem);
+
+  /* Spacing */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: clamp(3rem, 2.4rem + 2.5vw, 4.5rem);
+  --space-6: clamp(4rem, 3rem + 5vw, 7rem);
+
+  /* Layout */
+  --wide: 75rem;
+  --narrow: 42.5rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 0.6s;
 }
 
 /* ---------------------------------------------------------------------------
- * Reset & base
+ * Reset
  * ------------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 
 body,
 h1, h2, h3, h4, h5, h6,
-p, blockquote, pre, hr, dl, dd, ol, ul, figure {
+p, blockquote, figure, ul, ol, dl, dd {
   margin: 0;
   padding: 0;
 }
 
-body {
-  font: var(--font-weight) var(--font-size) / var(--line-height) var(--font-family);
-  color: var(--text-color);
-  background-color: var(--background-color);
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-  font-feature-settings: "kern" 1;
-  font-kerning: normal;
-  display: flex;
-  min-height: 100vh;
-  flex-direction: column;
-}
+/* ---------------------------------------------------------------------------
+ * Base
+ * ------------------------------------------------------------------------ */
 
-/* Vertical rhythm */
-h1, h2, h3, h4, h5, h6,
-p, blockquote, pre, ul, ol, dl, figure {
-  margin-bottom: calc(var(--spacing) / 2);
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  color: var(--text);
+  font: 400 var(--step-0) / 1.7 var(--font-sans);
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-weight: var(--font-weight);
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: var(--space-2);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
-img {
-  max-width: 100%;
-  vertical-align: middle;
+p, ul, ol, dl, figure {
+  margin-bottom: var(--space-3);
+}
+
+p {
+  text-wrap: pretty;
 }
 
 ul,
 ol {
-  margin-left: var(--spacing);
+  padding-left: var(--space-3);
 }
 
-li > ul,
-li > ol {
-  margin-bottom: 0;
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
 a {
-  color: var(--brand-color);
-  text-decoration: none;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--line-strong);
+  transition: color 0.2s, text-decoration-color 0.2s;
 }
 
 a:hover {
-  color: var(--text-color);
-  text-decoration: underline;
+  text-decoration-color: currentColor;
 }
 
+:focus-visible {
+  outline: 1px solid var(--text);
+  outline-offset: 4px;
+}
+
+::selection {
+  background-color: var(--text);
+  color: var(--bg);
+}
+
+/* Pull quote */
 blockquote {
-  border-radius: 25px;
-  background: var(--quote-background);
-  text-align: center;
-  padding: var(--spacing);
-  font-size: calc(var(--font-size) * 1.125);
-  letter-spacing: -1px;
+  margin-block: var(--space-5);
+  font-family: var(--font-serif);
+  font-size: var(--step-2);
   font-style: italic;
-  font-family: var(--font-family-serif);
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
 }
 
-blockquote > :last-child {
-  margin-bottom: 0;
+blockquote p {
+  margin: 0;
 }
 
 /* ---------------------------------------------------------------------------
- * Wrapper
+ * Layout
  * ------------------------------------------------------------------------ */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--wide) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--narrow {
+  max-width: calc(var(--narrow) + 2 * var(--gutter));
+}
+
+.site-main {
+  flex: 1;
+  padding-block: var(--space-5) var(--space-6);
+}
+
+/* Small uppercase section label */
+.eyebrow {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.visually-hidden:not(:focus):not(:active) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-1);
+  left: var(--space-1);
+  z-index: 100;
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--text);
+  color: var(--bg);
+}
+
+/* ---------------------------------------------------------------------------
+ * Legacy tokens and wrapper
+ * Still used by components that have not been restyled yet; removed once
+ * the last one is migrated.
+ * ------------------------------------------------------------------------ */
+
+:root {
+  --font-size: 16px;
+  --line-height: 1.5;
+  --spacing: 30px;
+  --content-width: 800px;
+  --text-color: var(--text);
+  --background-color: var(--bg);
+  --grey: var(--muted);
+  --grey-light: var(--line-strong);
+  --grey-dark: var(--muted);
+}
 
 .wrapper {
   max-width: calc(var(--content-width) - var(--spacing) * 2);

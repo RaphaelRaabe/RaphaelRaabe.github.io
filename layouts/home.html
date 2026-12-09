@@ -1,5 +1,5 @@
 {{ define "main" }}
-<div class="home">
+<div class="container container--narrow home">
   {{- with resources.Get "images/profil.jpg" }}
   {{- $img1x := .Resize "160x webp" }}
   {{- $img2x := .Resize "320x webp" }}
