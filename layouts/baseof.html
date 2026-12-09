@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="{{ site.Language.Locale }}">
-  {{- partial "head.html" . }}
+  <head>
+    {{- partial "head.html" . }}
+    {{- block "head" . }}{{ end }}
+  </head>
   <body>
     {{- partial "header.html" . }}
     <main class="page-content" aria-label="Content">
