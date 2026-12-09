@@ -4,3 +4,13 @@ backHome = "Zur Startseite"
 skipToContent = "Zum Inhalt springen"
 mainNav = "Hauptnavigation"
 language = "Sprache"
+gallery = "Galerie"
+pswpClose = "Schließen"
+pswpZoom = "Vergrößern"
+pswpPrev = "Vorheriges Bild"
+pswpNext = "Nächstes Bild"
+pswpError = "Das Bild konnte nicht geladen werden."
+
+[works]
+one = "{{ .Count }} Werk"
+other = "{{ .Count }} Werke"

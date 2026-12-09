@@ -1,0 +1,14 @@
+{{- /*
+  Returns the paintings of a gallery page, sorted by filename: all images
+  in assets/paintings/<paintings>/, where <paintings> is the page's
+  "paintings" front matter parameter.
+*/ -}}
+{{- $dir := .Params.paintings }}
+{{- if not $dir }}
+  {{- errorf "%s: missing front matter parameter 'paintings'" .File.Path }}
+{{- end }}
+{{- $images := where (resources.Match (printf "paintings/%s/*" $dir)) "MediaType.MainType" "image" }}
+{{- if not $images }}
+  {{- warnf "%s: no images found in assets/paintings/%s/" .File.Path $dir }}
+{{- end }}
+{{- return sort $images "Name" }}

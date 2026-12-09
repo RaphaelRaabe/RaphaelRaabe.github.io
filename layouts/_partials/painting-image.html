@@ -1,0 +1,9 @@
+{{- /*
+  Returns a painting rotated upright according to its EXIF orientation.
+  Hugo's resize operations don't do this on their own.
+*/ -}}
+{{- $img := . }}
+{{- if gt (.Meta.Orientation | default 1) 1 }}
+  {{- $img = $img.Filter images.AutoOrient }}
+{{- end }}
+{{- return $img }}

@@ -15,7 +15,7 @@ disableKinds = ["rss", "section", "taxonomy", "term"]
   # Image processing for the galleries (see layouts/_partials/gallery.html).
   [params.gallery]
     maxSize = 1600          # longest edge of the images shown in the lightbox
-    thumbWidths = [240, 480] # thumbnail widths for srcset (1x / 2x)
+    thumbWidths = [360, 720] # thumbnail widths for srcset
 
 [languages]
   [languages.de]

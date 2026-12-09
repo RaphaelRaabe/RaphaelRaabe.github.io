@@ -6,7 +6,8 @@
 
 {{ define "main" }}
 <article class="container">
-  <header class="page-header">
+  <header class="page-header gallery-header">
+    <p class="eyebrow">{{ T "gallery" }} · {{ T "works" (len (partial "paintings.html" .)) }}</p>
     <h1 class="page-title">{{ .Title }}</h1>
   </header>
   {{ .Content }}
@@ -24,6 +25,12 @@
       gallery: ".gallery",
       children: "a",
       pswpModule: () => import("{{ $core.RelPermalink }}"),
+      bgOpacity: 0.96,
+      closeTitle: {{ T "pswpClose" }},
+      zoomTitle: {{ T "pswpZoom" }},
+      arrowPrevTitle: {{ T "pswpPrev" }},
+      arrowNextTitle: {{ T "pswpNext" }},
+      errorMsg: {{ T "pswpError" }},
     });
     lightbox.init();
   </script>

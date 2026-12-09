@@ -4,3 +4,13 @@ backHome = "Back to the home page"
 skipToContent = "Skip to content"
 mainNav = "Main navigation"
 language = "Language"
+gallery = "Gallery"
+pswpClose = "Close"
+pswpZoom = "Zoom"
+pswpPrev = "Previous image"
+pswpNext = "Next image"
+pswpError = "The image could not be loaded."
+
+[works]
+one = "{{ .Count }} work"
+other = "{{ .Count }} works"

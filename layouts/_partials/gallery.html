@@ -1,32 +1,18 @@
 {{- /*
-  Renders all images in assets/paintings/<paintings>/ as a PhotoSwipe
-  gallery, sorted by filename. <paintings> is taken from the page's
-  "paintings" front matter parameter.
+  Renders the page's paintings as a masonry gallery opened with PhotoSwipe.
 
   For each painting:
-  - the image is rotated upright if its EXIF orientation says so
   - the lightbox image is scaled down to fit params.gallery.maxSize
     (smaller images are served as uploaded)
   - WebP thumbnails are made in params.gallery.thumbWidths for srcset
 */ -}}
 {{- $cfg := site.Params.gallery }}
 {{- $max := $cfg.maxSize | default 1600 }}
-{{- $thumbWidths := $cfg.thumbWidths | default (slice 240 480) }}
-{{- $dir := .Params.paintings }}
-{{- if not $dir }}
-  {{- errorf "%s: missing front matter parameter 'paintings'" .File.Path }}
-{{- end }}
-{{- $images := where (resources.Match (printf "paintings/%s/*" $dir)) "MediaType.MainType" "image" }}
-{{- if not $images }}
-  {{- warnf "%s: no images found in assets/paintings/%s/" .File.Path $dir }}
-{{- end }}
+{{- $thumbWidths := $cfg.thumbWidths | default (slice 360 720) }}
 
-<div class="gallery fadeIn">
-  {{- range sort $images "Name" }}
-    {{- $img := . }}
-    {{- if gt (.Meta.Orientation | default 1) 1 }}
-      {{- $img = $img.Filter images.AutoOrient }}
-    {{- end }}
+<div class="gallery">
+  {{- range partial "paintings.html" . }}
+    {{- $img := partial "painting-image.html" . }}
     {{- $full := $img }}
     {{- if or (gt $img.Width $max) (gt $img.Height $max) }}
       {{- $full = $img.Fit (printf "%dx%d q90" $max $max) }}
@@ -39,10 +25,9 @@
       {{- $srcset = $srcset | append (printf "%s %dw" $t.RelPermalink $t.Width) }}
     {{- end }}
     {{- $thumb := index $thumbs 0 }}
-    {{- $name := path.BaseName .Name }}
-  <figure>
+  <figure class="gallery__item">
     <a href="{{ $full.RelPermalink }}" data-pswp-width="{{ $full.Width }}" data-pswp-height="{{ $full.Height }}" target="_blank">
-      <img src="{{ $thumb.RelPermalink }}" srcset="{{ delimit $srcset ", " }}" sizes="(max-width: 600px) 50vw, 185px" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $.Title }}: {{ $name }}" loading="lazy" decoding="async">
+      <img src="{{ $thumb.RelPermalink }}" srcset="{{ delimit $srcset ", " }}" sizes="(min-width: 1100px) 290px, (min-width: 760px) 31vw, 47vw" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $.Title }}: {{ path.BaseName .Name }}" loading="lazy" decoding="async">
     </a>
   </figure>
   {{- end }}
