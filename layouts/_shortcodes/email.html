@@ -1,0 +1,4 @@
+{{- /* Renders the contact address from site params. Use as {{% email %}}. */ -}}
+{{- with site.Params.email -}}
+[{{ . }}](mailto:{{ . }})
+{{- end -}}

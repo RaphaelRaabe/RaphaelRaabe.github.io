@@ -1,5 +1,10 @@
 {{ define "main" }}
 <div class="home">
+  {{- with resources.Get "images/profil.jpg" }}
+  {{- $img1x := .Resize "160x webp" }}
+  {{- $img2x := .Resize "320x webp" }}
+  <img src="{{ $img2x.RelPermalink }}" srcset="{{ $img1x.RelPermalink }} 1x, {{ $img2x.RelPermalink }} 2x" width="{{ $img2x.Width }}" height="{{ $img2x.Height }}" alt="{{ T "profileAlt" }}" class="circularProfile fadeIn">
+  {{- end }}
   {{ .Content }}
 </div>
 {{ end }}
