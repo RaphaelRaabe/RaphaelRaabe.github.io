@@ -1,15 +1,20 @@
 {{- /*
-  Links to the current page in every other language. Pages without a
-  translation (e.g. the German-only Impressum or the 404 page) link to the
-  other language's home page instead.
+  "DE / EN" switch. The current language is plain text, the others link
+  to this page's translation, or to that language's home page when there
+  is none (e.g. the German-only Impressum or the 404 page).
 */ -}}
-{{- range site.Home.AllTranslations }}
-  {{- if ne .Language.Lang $.Language.Lang }}
+<div class="lang-switch" aria-label="{{ T "language" }}" role="group">
+  {{- range $i, $home := site.Home.AllTranslations }}
     {{- $lang := .Language }}
-    {{- $target := . }}
-    {{- range $.Translations }}
-      {{- if eq .Language.Lang $lang.Lang }}{{ $target = . }}{{ end }}
-    {{- end -}}
-    <a class="site-language-change" href="{{ $target.RelPermalink }}" hreflang="{{ $lang.Locale }}" lang="{{ $lang.Locale }}" title="{{ $lang.Label }}" aria-label="{{ $lang.Label }}">{{ $lang.Params.flag }}</a>
+    {{- if $i }}<span class="lang-switch__sep" aria-hidden="true">/</span>{{ end }}
+    {{- if eq $lang.Lang $.Language.Lang }}
+    <span class="lang-switch__current" lang="{{ $lang.Locale }}" title="{{ $lang.Label }}">{{ upper $lang.Lang }}</span>
+    {{- else }}
+      {{- $target := $home }}
+      {{- range $.Translations }}
+        {{- if eq .Language.Lang $lang.Lang }}{{ $target = . }}{{ end }}
+      {{- end }}
+    <a href="{{ $target.RelPermalink }}" hreflang="{{ $lang.Locale }}" lang="{{ $lang.Locale }}" title="{{ $lang.Label }}">{{ upper $lang.Lang }}</a>
+    {{- end }}
   {{- end }}
-{{- end }}
+</div>
