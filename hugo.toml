@@ -1,0 +1,45 @@
+baseURL = "https://raphaelraabe.de/"
+title = "Raphael Raabe"
+
+defaultContentLanguage = "de"
+defaultContentLanguageInSubdir = false
+
+enableRobotsTXT = true
+disableKinds = ["rss", "section", "taxonomy", "term"]
+
+[params]
+  undertitle = "Seline Bezen"
+  friendsURL = "https://selinebezen.github.io/"
+  email = "raphael.ragnar.raabe@gmail.com"
+  author = "Raphael Raabe"
+
+  # Image processing for the galleries (see layouts/_partials/gallery.html).
+  [params.gallery]
+    maxSize = 1600          # longest edge of the images shown in the lightbox
+    thumbWidths = [240, 480] # thumbnail widths for srcset (1x / 2x)
+
+[languages]
+  [languages.de]
+    weight = 1
+    locale = "de-DE"
+    label = "Deutsch"
+    [languages.de.params]
+      description = "Offizielle Webseite des Künstlers Raphael Raabe."
+
+  [languages.en]
+    weight = 2
+    locale = "en-US"
+    label = "English"
+    [languages.en.params]
+      description = "Official Website of Artist Raphael Raabe."
+    [languages.en.permalinks.page]
+      galerie = "/gallery/:slug/"
+
+[permalinks.page]
+  galerie = "/galerie/:slug/"
+
+[sitemap]
+  changeFreq = "monthly"
+
+[minify]
+  minifyOutput = true
