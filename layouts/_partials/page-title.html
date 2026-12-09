@@ -1,0 +1,6 @@
+{{- /* Returns the document title: "Site | description" on the home page, "Page | Site" everywhere else. */ -}}
+{{- $title := printf "%s | %s" .Title site.Title }}
+{{- if .IsHome }}
+  {{- $title = printf "%s | %s" site.Title site.Params.description }}
+{{- end }}
+{{- return $title }}
