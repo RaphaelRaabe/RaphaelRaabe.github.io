@@ -366,3 +366,20 @@ blockquote > :last-child {
     width: calc(100% - var(--spacing) / 2);
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * 404
+ * ------------------------------------------------------------------------ */
+
+.error-404 {
+  margin: 10px auto;
+  max-width: 600px;
+  text-align: center;
+}
+
+.error-404 h1 {
+  margin: var(--spacing) 0;
+  font-size: 4em;
+  line-height: 1;
+  letter-spacing: -1px;
+}

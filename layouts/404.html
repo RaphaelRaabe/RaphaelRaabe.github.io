@@ -1,0 +1,12 @@
+{{- /*
+  GitHub Pages serves /404.html for every unknown URL, in either
+  language, so the page shows both languages.
+*/ -}}
+{{ define "main" }}
+<div class="error-404">
+  <h1>404</h1>
+  <p lang="de"><strong>Seite nicht gefunden :(</strong><br>Die angeforderte Seite konnte nicht gefunden werden.</p>
+  <p lang="en"><strong>Page not found :(</strong><br>The requested page could not be found.</p>
+  <p><a href="{{ site.Home.RelPermalink }}">{{ T "backHome" }}</a></p>
+</div>
+{{ end }}
