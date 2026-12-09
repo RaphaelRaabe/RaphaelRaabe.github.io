@@ -1,0 +1,55 @@
+/*
+ * Motion: subtle and CSS-only. Nothing here runs for visitors who prefer
+ * reduced motion, and the scroll-driven reveal only applies in browsers
+ * that support animation-timeline (others just show the content).
+ */
+
+.card__link:hover .card__title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--line-strong);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Page content fades in on load */
+  .site-main {
+    animation: fade-in 0.7s var(--ease) both;
+  }
+
+  /* Soft zoom on hover */
+  .gallery__item img,
+  .card__media img {
+    transition: transform var(--duration) var(--ease);
+  }
+
+  .gallery__item a:hover img,
+  .gallery__item a:focus-visible img,
+  .card__link:hover .card__media img,
+  .card__link:focus-visible .card__media img {
+    transform: scale(1.03);
+  }
+
+  /* Paintings and cards rise gently into view while scrolling */
+  @supports (animation-timeline: view()) {
+    .gallery__item,
+    .card {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
