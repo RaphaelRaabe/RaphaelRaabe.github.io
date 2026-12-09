@@ -1,10 +1,60 @@
 {{ define "main" }}
-<div class="container container--narrow home">
-  {{- with resources.Get "images/profil.jpg" }}
-  {{- $img1x := .Resize "160x webp" }}
-  {{- $img2x := .Resize "320x webp" }}
-  <img src="{{ $img2x.RelPermalink }}" srcset="{{ $img1x.RelPermalink }} 1x, {{ $img2x.RelPermalink }} 2x" width="{{ $img2x.Width }}" height="{{ $img2x.Height }}" alt="{{ T "profileAlt" }}" class="circularProfile fadeIn">
+<div class="home">
+  <h1 class="visually-hidden">{{ site.Title }}</h1>
+
+  {{- /* Intro: profile picture and the text before <!--more--> */}}
+  <section class="container container--narrow home-intro">
+    {{- with resources.Get "images/profil.jpg" }}
+      {{- $img1x := .Resize "128x webp" }}
+      {{- $img2x := .Resize "256x webp" }}
+    <img class="home-intro__portrait" src="{{ $img2x.RelPermalink }}" srcset="{{ $img1x.RelPermalink }} 1x, {{ $img2x.RelPermalink }} 2x" width="128" height="128" alt="{{ T "profileAlt" }}">
+    {{- end }}
+    <div class="home-intro__text">
+      {{ .Summary }}
+    </div>
+  </section>
+
+  {{- /* Gallery cards, in menu order */}}
+  {{- with site.Menus.main }}
+  <section class="container home-galleries" aria-labelledby="galleries-heading">
+    <h2 class="eyebrow" id="galleries-heading">{{ T "galleries" }}</h2>
+    <ul class="cards">
+      {{- range . }}
+        {{- with .Page }}
+          {{- $paintings := partial "paintings.html" . }}
+          {{- $cover := index $paintings 0 }}
+          {{- with .Params.cover }}
+            {{- $name := . }}
+            {{- range $paintings }}{{ if eq (path.Base .Name) $name }}{{ $cover = . }}{{ end }}{{ end }}
+          {{- end }}
+      <li class="card">
+        <a class="card__link" href="{{ .RelPermalink }}">
+          {{- with $cover }}
+            {{- $img := partial "painting-image.html" . }}
+            {{- $small := $img.Fill "480x600 webp q80 Smart" }}
+            {{- $large := $img.Fill "800x1000 webp q80 Smart" }}
+          <span class="card__media">
+            <img src="{{ $small.RelPermalink }}" srcset="{{ $small.RelPermalink }} 480w, {{ $large.RelPermalink }} 800w" sizes="(min-width: 1100px) 390px, (min-width: 640px) 31vw, 90vw" width="{{ $small.Width }}" height="{{ $small.Height }}" alt="" loading="lazy" decoding="async">
+          </span>
+          {{- end }}
+          <span class="card__title">{{ .Title }}</span>
+          <span class="card__meta">{{ T "works" (len $paintings) }}</span>
+        </a>
+      </li>
+        {{- end }}
+      {{- end }}
+    </ul>
+  </section>
   {{- end }}
-  {{ .Content }}
+
+  {{- /* The rest of the text as an essay */}}
+  {{- with .ContentWithoutSummary }}
+  <section class="container container--narrow home-essay" aria-labelledby="about-heading">
+    <h2 class="eyebrow" id="about-heading">{{ T "about" }}</h2>
+    <div class="prose">
+      {{ . }}
+    </div>
+  </section>
+  {{- end }}
 </div>
 {{ end }}

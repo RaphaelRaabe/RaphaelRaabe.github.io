@@ -10,6 +10,8 @@ pswpZoom = "Zoom"
 pswpPrev = "Previous image"
 pswpNext = "Next image"
 pswpError = "The image could not be loaded."
+galleries = "Galleries"
+about = "About"
 
 [works]
 one = "{{ .Count }} work"

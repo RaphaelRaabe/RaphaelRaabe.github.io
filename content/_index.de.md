@@ -2,6 +2,8 @@ Ich bin Raphael Raabe. Das stimmt nicht ganz. Das ist nur ein Künstlername. Eig
 
 Bist Du etwa Dein Name?
 
+<!--more-->
+
 Ich frage mich seit geraumer Zeit, wer (oder was) ich wirklich bin. Wenn ich sage "wirklich", dann meine ich wirklich "WIRKLICH"! Die meisten Menschen erzählen eine Geschichte, wenn sie eine Antwort auf diese Frage geben müssen. Ironischerweise glauben sie sogar daran, wie ein Kind an den Weihnachtsmann. Ich hoffe, ich habe Dich nicht verstört. Du bist sicherlich nicht hier, um über irgendwelche tausend Jahre alten, philosophischen Fragen zu kontemplieren. Darum soll es hier auch nicht gehen.
 
 Gleichwohl beziehen sich die meisten hier präsentierten Werke auf etwas, womit wir uns stark identifizieren: unser Gesicht. Wir schauen täglich in den Spiegel und fühlen ein konstantes, kontinuierliches Gefühl der Existenz eines Ichs, obwohl wir in Wahrheit in jedem Moment sterben und wieder neu geboren werden. Das ist das übersehene Offensichtliche. Unsere Gesichter dienen als Repräsentanten zur Außenwelt. Manchmal unterstützen sie uns als eine Maske zur impliziten Leugnung der Wahrheit. Meistens helfen sie uns aber in der Kommunikation mit unseren Mitmenschen. Säuglinge kommunizieren sogar in großen Teilen über ihre Mimik mit der Außenwelt.
